@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px 12px;
+    font-family: Arial, sans-serif;
+    color: #77364e;
+    background: linear-gradient(135deg, #ffe3ed, #ffc4d8, #fff0f5);
+    overflow-x: hidden;
+}
+
+.flower {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    animation: floatFlower 7s ease-in-out infinite;
+}
+
+.flower svg {
+    width: 100%;
+    height: 100%;
+}
+
+.flower.one {
+    width: 150px;
+    height: 150px;
+    top: 3%;
+    left: 2%;
+}
+
+.flower.two {
+    width: 180px;
+    height: 180px;
+    bottom: 3%;
+    right: 1%;
+    animation-delay: 2s;
+}
+
+.flower.three {
+    width: 100px;
+    height: 100px;
+    top: 48%;
+    right: 3%;
+    animation-delay: 1s;
+}
+
+.flower.four {
+    width: 120px;
+    height: 120px;
+    bottom: 12%;
+    left: 2%;
+    animation-delay: 3s;
+}
+
+@keyframes floatFlower {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+.login {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffe3ed, #f9a9c5, #fff0f5);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 390px;
+    padding: 38px 25px;
+    border: 2px solid #fff;
+    border-radius: 25px;
+    text-align: center;
+    background: #fff7fa;
+    box-shadow: 0 15px 50px #a94d7050;
+}
+
+.login-box h1 {
+    color: #c14f78;
+    margin-bottom: 12px;
+}
+
+.login-box p {
+    margin-bottom: 20px;
+    color: #895168;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #f3a5c0;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+.login-box button,
+.game button {
+    border: none;
+    border-radius: 30px;
+    background: #e982a7;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 13px 30px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button {
+    width: 100%;
+}
+
+.login-box button:hover,
+.game button:hover {
+    background: #c95781;
+    transform: translateY(-2px);
+}
+
+#error {
+    color: #bd315e;
+    margin-top: 12px;
+    min-height: 18px;
+    font-size: 13px;
+}
+
+.game {
+    display: none;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    text-align: center;
+}
+
+.game h1 {
+    color: #b94d76;
+    margin: 10px 0;
+    letter-spacing: 3px;
+    font-size: clamp(25px, 5vw, 38px);
+}
+
+.subtitle {
+    color: #92536c;
+    margin-bottom: 15px;
+}
+
+#scene {
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 20px;
+    background: #f8bfd2;
+    box-shadow: 0 10px 30px #a94d7040;
+    touch-action: none;
+}
+
+#scene canvas {
+    display: block;
+}
+
+.instructions {
+    color: #87516a;
+    margin: 13px 0;
+    font-size: 14px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.stat {
+    background: #fff4f8;
+    border: 1px solid #f3b1c8;
+    padding: 12px 20px;
+    border-radius: 12px;
+    min-width: 120px;
+    color: #92516c;
+}
+
+.stat span {
+    color: #c44f7a;
+    font-weight: bold;
+}
+
+.game button {
+    margin-bottom: 20px;
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #54283d80;
+    backdrop-filter: blur(7px);
+}
+
+.popup.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-card {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 25px;
+    border: 3px solid white;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fff8fb, #ffd5e4);
+    color: #a23f67;
+    text-align: center;
+    box-shadow: 0 15px 60px #501b3560;
+    animation: popUp 0.55s cubic-bezier(.2, 1.5, .5, 1);
+}
+
+.popup-card .heart {
+    font-size: 55px;
+    margin-bottom: 12px;
+    animation: heartbeat 1s infinite;
+}
+
+.popup-card h2 {
+    font-size: clamp(25px, 6vw, 36px);
+    margin-bottom: 12px;
+    color: #c34e7b;
+}
+
+.popup-card p {
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.popup-card button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 30px;
+    margin-top: 22px;
+    color: white;
+    background: #d96891;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.popup-card button:hover {
+    background: #b84973;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popUp {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@media(max-width: 600px) {
+    #scene {
+        height: 390px;
+    }
+
+    .stat {
+        min-width: 95px;
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower one">
+<svg viewBox="0 0 120 120">
+<g fill="#fff9fc" stroke="#e58bab" stroke-width="2">
+<ellipse cx="60" cy="35" rx="15" ry="32"/>
+<ellipse cx="60" cy="85" rx="15" ry="32"/>
+<ellipse cx="35" cy="60" rx="32" ry="15"/>
+<ellipse cx="85" cy="60" rx="32" ry="15"/>
+<ellipse cx="43" cy="43" rx="14" ry="30" transform="rotate(-45 43 43)"/>
+<ellipse cx="77" cy="77" rx="14" ry="30" transform="rotate(-45 77 77)"/>
+</g>
+<circle cx="60" cy="60" r="8" fill="#e9b64e"/>
+</svg>
+</div>
+
+<div class="flower two">
+<svg viewBox="0 0 120 120">
+<g fill="#fff9fc" stroke="#e58bab" stroke-width="2">
+<ellipse cx="60" cy="35" rx="15" ry="32"/>
+<ellipse cx="60" cy="85" rx="15" ry="32"/>
+<ellipse cx="35" cy="60" rx="32" ry="15"/>
+<ellipse cx="85" cy="60" rx="32" ry="15"/>
+<ellipse cx="43" cy="43" rx="14" ry="30" transform="rotate(-45 43 43)"/>
+<ellipse cx="77" cy="77" rx="14" ry="30" transform="rotate(-45 77 77)"/>
+</g>
+<circle cx="60" cy="60" r="8" fill="#e9b64e"/>
+</svg>
+</div>
+
+<div class="flower three">
+<svg viewBox="0 0 120 120">
+<g fill="#fff9fc" stroke="#e58bab" stroke-width="2">
+<ellipse cx="60" cy="35" rx="15" ry="32"/>
+<ellipse cx="60" cy="85" rx="15" ry="32"/>
+<ellipse cx="35" cy="60" rx="32" ry="15"/>
+<ellipse cx="85" cy="60" rx="32" ry="15"/>
+</g>
+<circle cx="60" cy="60" r="8" fill="#e9b64e"/>
+</svg>
+</div>
+
+<div class="flower four">
+<svg viewBox="0 0 120 120">
+<g fill="#fff9fc" stroke="#e58bab" stroke-width="2">
+<ellipse cx="60" cy="35" rx="15" ry="32"/>
+<ellipse cx="60" cy="85" rx="15" ry="32"/>
+<ellipse cx="35" cy="60" rx="32" ry="15"/>
+<ellipse cx="85" cy="60" rx="32" ry="15"/>
+</g>
+<circle cx="60" cy="60" r="8" fill="#e9b64e"/>
+</svg>
+</div>
+
+<div class="login" id="loginScreen">
+    <div class="login-box">
+        <h1>🌸 ALEXIA BELLE ONLY 🌸</h1>
+        <p>A little surprise made especially for you.</p>
+        <input type="password" id="passwordInput" placeholder="Enter the secret password">
+        <button onclick="unlockGame()">UNLOCK MY HEART ❤️</button>
+        <div id="error"></div>
+    </div>
+</div>
+
+<div class="game" id="gameScreen">
+    <h1>I LOVE YOU ALEXIA BELLE SOLIVA</h1>
+    <p class="subtitle">Every arrow carries a message for you. 🌷</p>
+
+    <div id="scene"></div>
+
+    <p class="instructions">Pull the bowstring backward, aim, and release to shoot.</p>
+
+    <div class="stats">
+        <div class="stat">POWER: <span id="power">0%</span></div>
+        <div class="stat">ANGLE: <span id="angle">0°</span></div>
+        <div class="stat">STATUS: <span id="status">READY</span></div>
+    </div>
+
+    <button onclick="resetGame()">PLAY AGAIN BABY🌸</button>
+</div>
+
+<div class="popup" id="messagePopup">
+    <div class="popup-card">
+        <div class="heart" id="popupHeart">💗</div>
+        <h2 id="popupTitle">I LOVE YOU!</h2>
+        <p id="popupText">You are special to me.</p>
+        <button onclick="closePopup()">CONTINUE ❤️</button>
+    </div>
+</div>
+
+<script>
+const SECRET_PASSWORD = "ILOVEYOU";
+
+function unlockGame() {
+    const entered = document.getElementById("passwordInput").value;
+
+    if (entered === SECRET_PASSWORD) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("gameScreen").style.display = "block";
+        startGame();
+    } else {
+        document.getElementById("error").textContent = "Wrong password. Try again. ❤️";
+        document.getElementById("passwordInput").value = "";
+    }
+}
+
+document.getElementById("passwordInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") unlockGame();
+});
+
+function closePopup() {
+    document.getElementById("messagePopup").classList.remove("show");
+}
+
+function showPopup(title, text, heart = "💗") {
+    document.getElementById("popupTitle").textContent = title;
+    document.getElementById("popupText").textContent = text;
+    document.getElementById("popupHeart").textContent = heart;
+
+    const popup = document.getElementById("messagePopup");
+    popup.classList.remove("show");
+    void popup.offsetWidth;
+    popup.classList.add("show");
+}
+
+function showMissMessage() {
+    const missMessages = [
+        ["I MISS YOU MORE! 🥺", "If only this arrow could travel far enough to reach you.", "🥺"],
+        ["I MISS YOU BABY! 💗", "I wish you were here with me right now.", "💗"],
+        ["I MISS YOU SO MUCH! 💕", "No matter how far you are, you are always in my thoughts.", "💕"],
+        ["I WISH YOU WERE HERE! 🌷", "Everything feels a little better when you're around.", "🌷"],
+        ["I MISS YOUR PRESENCE! 💞", "I hope this little surprise makes you smile.", "💞"],
+        ["MISSING YOU AGAIN! 💓", "Another arrow, another reminder that I miss you.", "💓"],
+        ["COME CLOSER, BABY! ❤️", "My heart is sending you all its love.", "❤️"]
+    ];
+
+    const index = Math.floor(Math.random() * missMessages.length);
+    const selected = missMessages[index];
+    showPopup(selected[0], selected[1], selected[2]);
+}
+
+let gameStarted = false;
+
+async function startGame() {
+    if (gameStarted) return;
+    gameStarted = true;
+
+    const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+
+    const container = document.getElementById("scene");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xffd5e4);
+    scene.fog = new THREE.Fog(0xffd5e4, 15, 35);
+
+    const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 5, 13);
+    camera.lookAt(0, 2, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb36c8a, 2.2));
+
+    const sunlight = new THREE.DirectionalLight(0xffffff, 2.5);
+    sunlight.position.set(-4, 9, 7);
+    sunlight.castShadow = true;
+    scene.add(sunlight);
+
+    const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.MeshStandardMaterial({ color: 0xf5b9cf, roughness: 0.9 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(30, 30, 0xe9a2bd, 0xf0b4ca);
+    grid.position.y = 0.01;
+    scene.add(grid);
+
+    const bow = new THREE.Group();
+    bow.position.set(-4, 2.3, 0);
+    scene.add(bow);
+
+    const bowCurve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(0, 1.1, 0),
+        new THREE.Vector3(-0.85, 0, 0),
+        new THREE.Vector3(0, -1.1, 0)
+    );
+
+    const bowBody = new THREE.Mesh(
+        new THREE.TubeGeometry(bowCurve, 40, 0.065, 12, false),
+        new THREE.MeshStandardMaterial({
+            color: 0x98542f,
+            metalness: 0.25,
+            roughness: 0.45
+        })
+    );
+    bowBody.castShadow = true;
+    bow.add(bowBody);
+
+    const stringGeometry = new THREE.BufferGeometry();
+    stringGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3));
+
+    const bowString = new THREE.Line(
+        stringGeometry,
+        new THREE.LineBasicMaterial({ color: 0x8f526b })
+    );
+    bow.add(bowString);
+
+    const targetX = 4.2;
+
+    const stand = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.09, 0.13, 3.5, 12),
+        new THREE.MeshStandardMaterial({ color: 0x9c6d51 })
+    );
+    stand.position.set(targetX, 1.75, -0.1);
+    stand.castShadow = true;
+    scene.add(stand);
+
+    const target = new THREE.Group();
+    target.position.set(targetX, 2.8, 0);
+    scene.add(target);
+
+    function makeRing(radius, color, depth) {
+        const mesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(radius, radius, depth, 64),
+            new THREE.MeshStandardMaterial({
+                color,
+                roughness: 0.45,
+                metalness: 0.1
+            })
+        );
+        mesh.rotation.z = Math.PI / 2;
+        mesh.castShadow = true;
+        target.add(mesh);
+    }
+
+    makeRing(0.85, 0xffffff, 0.12);
+    makeRing(0.68, 0xe97da5, 0.14);
+    makeRing(0.48, 0xffffff, 0.16);
+    makeRing(0.29, 0xd84f82, 0.18);
+    makeRing(0.12, 0xffd5e2, 0.2);
+
+    const heart = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0xff3e79, emissive: 0x5b102d })
+    );
+    heart.position.x = 0.13;
+    target.add(heart);
+
+    function createArrow() {
+        const group = new THREE.Group();
+
+        const shaft = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.025, 0.025, 1.25, 8),
+            new THREE.MeshStandardMaterial({ color: 0x9b663e })
+        );
+        shaft.rotation.z = -Math.PI / 2;
+        shaft.position.x = 0.45;
+        group.add(shaft);
+
+        const tip = new THREE.Mesh(
+            new THREE.ConeGeometry(0.09, 0.22, 8),
+            new THREE.MeshStandardMaterial({ color: 0xd34d7d })
+        );
+        tip.rotation.z = -Math.PI / 2;
+        tip.position.x = 1.18;
+        group.add(tip);
+
+        const feather = new THREE.Mesh(
+            new THREE.BoxGeometry(0.2, 0.1, 0.04),
+            new THREE.MeshStandardMaterial({ color: 0xff8db4 })
+        );
+        feather.position.set(-0.12, 0.07, 0);
+        group.add(feather);
+
+        const secondFeather = feather.clone();
+        secondFeather.position.y = -0.07;
+        group.add(secondFeather);
+
+        group.traverse(object => {
+            if (object.isMesh) object.castShadow = true;
+        });
+
+        return group;
+    }
+
+    const arrow = createArrow();
+    arrow.position.set(-4, 2.3, 0);
+    scene.add(arrow);
+
+    let pulling = false;
+    let pullPoint = { x: -4.5, y: 2.3 };
+    let projectile = null;
+    let elapsed = 0;
+    let lastTime = 0;
+    let shotFinished = true;
+
+    const powerLabel = document.getElementById("power");
+    const angleLabel = document.getElementById("angle");
+    const statusLabel = document.getElementById("status");
+
+    const bowPosition = new THREE.Vector3(-4, 2.3, 0);
+    const aimDots = new THREE.Group();
+    scene.add(aimDots);
+
+    function updateString() {
+        const positions = stringGeometry.attributes.position.array;
+
+        const backX = pulling ? pullPoint.x + 4 : -0.15;
+        const backY = pulling ? pullPoint.y - 2.3 : 0;
+
+        positions[0] = 0;
+        positions[1] = 1.1;
+        positions[2] = 0;
+
+        positions[3] = backX;
+        positions[4] = backY;
+        positions[5] = 0;
+
+        positions[6] = 0;
+        positions[7] = -1.1;
+        positions[8] = 0;
+
+        stringGeometry.attributes.position.needsUpdate = true;
+    }
+
+    function getAim() {
+        const dx = -4 - pullPoint.x;
+        const dy = 2.3 - pullPoint.y;
+        const length = Math.sqrt(dx * dx + dy * dy) || 1;
+
+        return {
+            dx: dx / length,
+            dy: dy / length,
+            power: Math.min(length / 1.8, 1),
+            length,
+            angle: Math.atan2(dy, dx)
+        };
+    }
+
+    function clearDots() {
+        while (aimDots.children.length) {
+            const object = aimDots.children[0];
+            aimDots.remove(object);
+            object.geometry.dispose();
+            object.material.dispose();
+        }
+    }
+
+    function drawAimDots() {
+        clearDots();
+        if (!pulling) return;
+
+        const aim = getAim();
+        const speed = 5 + aim.power * 10;
+        const vx = aim.dx * speed;
+        const vy = aim.dy * speed;
+
+        for (let t = 0.1; t < 1.1; t += 0.09) {
+            const dot = new THREE.Mesh(
+                new THREE.SphereGeometry(0.035, 8, 8),
+                new THREE.MeshBasicMaterial({ color: 0xc34e7b })
+            );
+
+            dot.position.set(-4 + vx * t, 2.3 + vy * t - 2.5 * t * t, 0);
+            aimDots.add(dot);
+        }
+
+        powerLabel.textContent = Math.round(aim.power * 100) + "%";
+        angleLabel.textContent = Math.round(aim.angle * 180 / Math.PI) + "°";
+    }
+
+    function shoot() {
+        if (!pulling) return;
+
+        const aim = getAim();
+
+        if (aim.length < 0.15) {
+            pulling = false;
+            updateString();
+            return;
+        }
+
+        const speed = 5 + aim.power * 10;
+
+        projectile = {
+            x: -4,
+            y: 2.3,
+            z: 0,
+            vx: aim.dx * speed,
+            vy: aim.dy * speed
+        };
+
+        pulling = false;
+        shotFinished = false;
+        arrow.visible = true;
+        statusLabel.textContent = "SHOOTING";
+        clearDots();
+        updateString();
+    }
+
+    function finishShot(hit, center) {
+        if (shotFinished) return;
+
+        shotFinished = true;
+        projectile = null;
+
+        if (!hit) {
+            showMissMessage();
+            statusLabel.textContent = "MISSED";
+            return;
+        }
+
+        if (center) {
+            showPopup(
+                "I LOVE YOU THE MOST! 💗",
+                "Bullseye! You will always be the center of my world.",
+                "💗"
+            );
+        } else {
+            const hitMessages = [
+                ["I LOVE YOU! ❤️", "My heart will always find its way to you.", "❤️"],
+                ["YOU ARE MY FAVORITE! 💕", "You make every moment special.", "💕"],
+                ["MY HEART CHOOSES YOU! 💘", "Every single time, it will always be you.", "💘"],
+                ["YOU HIT MY HEART! 🌷", "You are someone truly special to me.", "🌷"]
+            ];
+
+            const chosen = hitMessages[Math.floor(Math.random() * hitMessages.length)];
+            showPopup(chosen[0], chosen[1], chosen[2]);
+        }
+
+        statusLabel.textContent = "TARGET HIT!";
+    }
+
+    function pointerPosition(event) {
+        const rect = renderer.domElement.getBoundingClientRect();
+
+        const ndc = new THREE.Vector2(
+            ((event.clientX - rect.left) / rect.width) * 2 - 1,
+            -((event.clientY - rect.top) / rect.height) * 2 + 1
+        );
+
+        const raycaster = new THREE.Raycaster();
+        raycaster.setFromCamera(ndc, camera);
+
+        const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+        const point = new THREE.Vector3();
+
+        raycaster.ray.intersectPlane(plane, point);
+        return point;
+    }
+
+    renderer.domElement.addEventListener("pointerdown", event => {
+        if (projectile) return;
+
+        const point = pointerPosition(event);
+        if (point.x > -2.3) return;
+
+        pulling = true;
+
+        pullPoint = {
+            x: Math.max(-6, Math.min(-4.05, point.x)),
+            y: Math.max(0.5, Math.min(4.5, point.y))
+        };
+
+        renderer.domElement.setPointerCapture(event.pointerId);
+        statusLabel.textContent = "AIMING";
+    });
+
+    renderer.domElement.addEventListener("pointermove", event => {
+        if (!pulling) return;
+
+        const point = pointerPosition(event);
+
+        pullPoint = {
+            x: Math.max(-6, Math.min(-4.05, point.x)),
+            y: Math.max(0.5, Math.min(4.5, point.y))
+        };
+    });
+
+    renderer.domElement.addEventListener("pointerup", () => {
+        if (pulling) shoot();
+    });
+
+    renderer.domElement.addEventListener("pointercancel", () => {
+        if (pulling) shoot();
+    });
+
+    function resetGame() {
+        pulling = false;
+        projectile = null;
+        shotFinished = true;
+
+        arrow.visible = true;
+        arrow.position.copy(bowPosition);
+        arrow.rotation.set(0, 0, 0);
+
+        pullPoint = { x: -4.5, y: 2.3 };
+
+        powerLabel.textContent = "0%";
+        angleLabel.textContent = "0°";
+        statusLabel.textContent = "READY";
+
+        closePopup();
+        clearDots();
+        updateString();
+    }
+
+    window.resetGame = resetGame;
+
+    function animate(timestamp) {
+        requestAnimationFrame(animate);
+
+        const dt = Math.min((timestamp - (lastTime || timestamp)) / 1000, 0.04);
+        lastTime = timestamp;
+        elapsed += dt;
+
+        target.position.y = 2.8 + Math.sin(elapsed * 1.7) * 1.15;
+
+        updateString();
+        drawAimDots();
+
+        if (pulling) {
+            const aim = getAim();
+            arrow.position.copy(bowPosition);
+            arrow.rotation.z = aim.angle;
+            arrow.visible = true;
+        }
+
+        if (projectile) {
+            projectile.x += projectile.vx * dt;
+            projectile.y += projectile.vy * dt;
+            projectile.vy -= 5 * dt;
+
+            arrow.position.set(projectile.x, projectile.y, projectile.z);
+            arrow.rotation.z = Math.atan2(projectile.vy, projectile.vx);
+
+            if (projectile.x + 1.2 >= targetX) {
+                const distance = Math.hypot(
+                    projectile.y - target.position.y,
+                    projectile.z - target.position.z
+                );
+
+                if (distance <= 0.85) {
+                    finishShot(true, distance <= 0.16);
+                } else {
+                    finishShot(false, false);
+                }
+
+                arrow.visible = false;
+            } else if (projectile.x > 9 || projectile.y < -1 || projectile.y > 8) {
+                finishShot(false, false);
+                arrow.visible = false;
+            }
+        }
+
+        renderer.render(scene, camera);
+    }
+
+    function resize() {
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+    }
+
+    window.addEventListener("resize", resize);
+
+    resetGame();
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
